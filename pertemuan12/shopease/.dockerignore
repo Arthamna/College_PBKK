@@ -1,0 +1,6 @@
+.env
+vendor/
+ai-context/
+build/
+writable/
+.git/
