@@ -1,0 +1,116 @@
+/* Token Tiketin di atas tema CI4-StarterPanel (AdminKit). Lihat DESIGN.md. */
+:root {
+  --tk-primary: #123B72;
+  --tk-primary-active: #0D2C57;
+  --tk-primary-soft: #E3EBF7;
+  --tk-secondary: #2563EB;
+  --tk-accent: #F59E0B;
+  --tk-ink: #0F172A;
+  --tk-body: #334155;
+  --tk-muted: #64748B;
+  --tk-hairline: #E2E8F0;
+  --tk-hairline-strong: #CBD5E1;
+  --tk-bg: #F1F5F9;
+  --tk-surface-soft: #F8FAFC;
+  --bs-primary: #123B72;
+  --bs-primary-rgb: 18, 59, 114;
+  --bs-font-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body { font-family: "Inter", system-ui, sans-serif; color: var(--tk-body); background: var(--tk-bg); }
+.main, .content { background: var(--tk-bg); }
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 { color: var(--tk-ink); }
+a { color: var(--tk-secondary); text-decoration: none; }
+.text-muted { color: var(--tk-muted) !important; }
+.tk-ink { color: var(--tk-ink); }
+.tk-num { font-variant-numeric: tabular-nums; }
+
+/* Sidebar. app.js menyisipkan CSS tema saat runtime, jadi aturan ini memakai !important. */
+.sidebar, .sidebar-content { background: var(--tk-primary) !important; }
+.sidebar-brand { color: #fff !important; font-weight: 800 !important; font-size: 1.2rem !important; letter-spacing: -.02em !important; }
+.sidebar-header { color: rgba(255, 255, 255, .5) !important; font-size: .7rem !important; letter-spacing: .08em !important; text-transform: uppercase !important; }
+.sidebar-link, a.sidebar-link { background: transparent !important; color: rgba(255, 255, 255, .75) !important; font-weight: 500 !important; border-left: 3px solid transparent !important; }
+.sidebar-link i, .sidebar-link svg, a.sidebar-link i, a.sidebar-link svg { color: rgba(255, 255, 255, .6) !important; }
+.sidebar-link:hover, a.sidebar-link:hover { background: rgba(255, 255, 255, .06) !important; color: #fff !important; }
+.sidebar-item.active > .sidebar-link, .sidebar-item.active .sidebar-link:hover { background: rgba(255, 255, 255, .1) !important; color: #fff !important; border-left-color: var(--tk-accent) !important; }
+.sidebar-item.active > .sidebar-link i, .sidebar-item.active > .sidebar-link svg { color: var(--tk-accent) !important; }
+.tk-brand-mark { width: 30px !important; height: 30px !important; border-radius: 8px !important; background: var(--tk-accent) !important; color: var(--tk-ink) !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; font-size: .95rem !important; }
+.navbar-bg { background: #fff !important; border-bottom: 1px solid var(--tk-hairline) !important; box-shadow: none !important; }
+.tk-avatar { width: 32px !important; height: 32px !important; border-radius: 50% !important; background: var(--tk-primary-soft) !important; color: var(--tk-primary) !important; font-weight: 700 !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; }
+
+/* Tombol */
+.btn { border-radius: 8px; font-weight: 600; }
+.btn-primary { background: var(--tk-primary); border-color: var(--tk-primary); color: #fff; }
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background: var(--tk-primary-active) !important; border-color: var(--tk-primary-active) !important; color: #fff; }
+.btn-accent { background: var(--tk-accent); border-color: var(--tk-accent); color: var(--tk-ink); }
+.btn-accent:hover, .btn-accent:focus { background: #D97706; border-color: #D97706; color: var(--tk-ink); }
+.btn-outline-primary { color: var(--tk-primary); border-color: var(--tk-hairline-strong); }
+.btn-outline-primary:hover { background: var(--tk-primary); border-color: var(--tk-primary); color: #fff; }
+.btn-light-outline { background: #fff; border: 1px solid var(--tk-hairline-strong); color: var(--tk-ink); }
+.btn-light-outline:hover { border-color: var(--tk-ink); color: var(--tk-ink); }
+
+/* Kartu */
+.card { border: 1px solid var(--tk-hairline); border-radius: 14px; box-shadow: none; }
+.card-header { background: transparent; border-bottom: 1px solid var(--tk-hairline); padding: 1rem 1.25rem; }
+.card-title { color: var(--tk-ink); font-weight: 700; font-size: 1rem; margin: 0; }
+.tk-page-head { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.tk-page-head h1 { font-size: 1.5rem; font-weight: 700; margin: 0; }
+
+/* Kartu statistik */
+.tk-stat { background: #fff; border: 1px solid var(--tk-hairline); border-radius: 14px; padding: 18px 20px; height: 100%; }
+.tk-stat .label { color: var(--tk-muted); font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.tk-stat .value { color: var(--tk-ink); font-size: 1.75rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; margin-top: 4px; }
+.tk-stat .hint { color: var(--tk-muted); font-size: .82rem; }
+.tk-stat .icon { width: 40px; height: 40px; border-radius: 10px; background: var(--tk-primary-soft); color: var(--tk-primary); display: inline-flex; align-items: center; justify-content: center; font-size: 1.15rem; }
+
+/* Tabel pola IBM Carbon: header kapital, baris 48px, tanpa zebra, angka rata kanan */
+.tk-table { width: 100%; margin: 0; border-collapse: collapse; background: #fff; }
+.tk-table thead th { background: var(--tk-surface-soft); color: var(--tk-body); font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: 12px 16px; border-bottom: 1px solid var(--tk-hairline); white-space: nowrap; }
+.tk-table tbody td { padding: 12px 16px; height: 48px; border-bottom: 1px solid var(--tk-hairline); vertical-align: middle; color: var(--tk-body); }
+.tk-table tbody tr:hover td { background: #F8FAFC; }
+.tk-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tk-table tfoot td { padding: 12px 16px; font-weight: 700; color: var(--tk-ink); background: var(--tk-surface-soft); }
+.tk-table-wrap { border: 1px solid var(--tk-hairline); border-radius: 14px; overflow: auto; background: #fff; }
+.tk-filter { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; background: #fff; border: 1px solid var(--tk-hairline); border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; }
+.tk-filter .form-label { font-size: .75rem; color: var(--tk-muted); margin-bottom: 4px; font-weight: 600; }
+.tk-filter .form-control, .tk-filter .form-select { min-width: 160px; }
+
+.form-control, .form-select { border-radius: 8px; border-color: var(--tk-hairline-strong); }
+.form-control:focus, .form-select:focus { border-color: var(--tk-secondary); box-shadow: 0 0 0 3px rgba(37, 99, 235, .15); }
+.form-label { font-weight: 600; color: var(--tk-ink); font-size: .85rem; }
+code, .tk-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--tk-ink); font-size: .85em; }
+
+/* Badge status */
+.tk-badge { display: inline-block; border-radius: 999px; padding: .2rem .6rem; font-size: .72rem; font-weight: 600; line-height: 1.4; white-space: nowrap; }
+.tk-badge-success { background: #DCFCE7; color: #15803D; }
+.tk-badge-warning { background: #FEF3C7; color: #B45309; }
+.tk-badge-danger { background: #FEE2E2; color: #B91C1C; }
+.tk-badge-primary, .tk-badge-info { background: #DBEAFE; color: #1E40AF; }
+.tk-badge-secondary { background: #F1F5F9; color: #475569; }
+.tk-badge-dark { background: #E2E8F0; color: #1E293B; }
+
+/* Progress */
+.tk-progress { height: 6px; border-radius: 999px; background: var(--tk-hairline); overflow: hidden; }
+.tk-progress > span { display: block; height: 100%; background: var(--tk-secondary); border-radius: 999px; }
+
+/* E-ticket di akun customer */
+.tk-eticket { background: #fff; border: 1px solid var(--tk-hairline); border-radius: 14px; overflow: hidden; display: flex; flex-wrap: wrap; }
+.tk-eticket .info { flex: 1 1 260px; padding: 18px 20px; }
+.tk-eticket .qr { flex: 0 0 190px; border-left: 2px dashed var(--tk-hairline-strong); padding: 16px; text-align: center; background: var(--tk-surface-soft); }
+.tk-eticket .qr img { width: 150px; height: 150px; }
+@media (max-width: 575.98px) { .tk-eticket .qr { flex-basis: 100%; border-left: 0; border-top: 2px dashed var(--tk-hairline-strong); } }
+
+/* Pemindai */
+.tk-scanner { max-width: 520px; margin: 0 auto; }
+#reader { border-radius: 14px; overflow: hidden; background: #0F172A; min-height: 260px; }
+#reader video { border-radius: 14px; }
+.tk-result { border-radius: 14px; padding: 18px; display: none; }
+.tk-result.ok { display: block; background: #DCFCE7; color: #14532D; border: 1px solid #86EFAC; }
+.tk-result.bad { display: block; background: #FEE2E2; color: #7F1D1D; border: 1px solid #FCA5A5; }
+.tk-result .big { font-size: 1.35rem; font-weight: 800; }
+
+.alert { border-radius: 10px; padding: .85rem 1rem; }
+.alert .btn-close { position: absolute; right: .75rem; top: .85rem; }
+.alert-dismissible { padding-right: 3rem; position: relative; }
+.empty { text-align: center; padding: 36px 16px; color: var(--tk-muted); }
+.empty i { font-size: 2rem; display: block; margin-bottom: .4rem; color: #94A3B8; }

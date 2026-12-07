@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#312E81"/><stop offset="1" stop-color="#123B72"/></linearGradient></defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <g fill="#F59E0B"><rect x="500" y="250" width="40" height="90" rx="6"/><rect x="560" y="190" width="40" height="150" rx="6"/><rect x="620" y="120" width="40" height="220" rx="6"/></g>
+  <text x="56" y="470" font-family="Inter, Arial, sans-serif" font-size="56" font-weight="700" fill="#ffffff">Kelas Data Science</text>
+  <text x="56" y="526" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="500" fill="#ffffff" fill-opacity="0.85">Kegiatan pendidikan</text>
+</svg>

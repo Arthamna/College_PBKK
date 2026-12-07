@@ -1,0 +1,246 @@
+/*
+ * Tiketin public UI.
+ * Layout: versi Tiketin (hero, chip kategori, kartu event 4:3, panel detail).
+ * Tipografi: skala Airbnb dari ../../../../DESIGN.md (lihat blok "Tipografi" di akhir file).
+ * Warna: palet PRD.
+ */
+:root {
+  --tk-primary: #123B72;
+  --tk-primary-active: #0D2C57;
+  --tk-primary-soft: #E3EBF7;
+  --tk-secondary: #2563EB;
+  --tk-accent: #F59E0B;
+  --tk-accent-active: #D97706;
+  --tk-accent-soft: #FEF3C7;
+  --tk-ink: #222222;
+  --tk-body: #3F3F3F;
+  --tk-muted: #6A6A6A;
+  --tk-muted-soft: #929292;
+  --tk-hairline: #E2E8F0;
+  --tk-hairline-strong: #CBD5E1;
+  --tk-canvas: #FFFFFF;
+  --tk-bg: #F1F5F9;
+  --tk-surface-soft: #F8FAFC;
+  --tk-r-sm: 8px;
+  --tk-r-md: 14px;
+  --tk-r-lg: 20px;
+  --tk-shadow: 0 0 0 1px rgba(15, 23, 42, .04), 0 2px 6px rgba(15, 23, 42, .06);
+  --tk-shadow-hover: 0 0 0 1px rgba(15, 23, 42, .04), 0 6px 16px rgba(15, 23, 42, .12);
+  --bs-font-sans-serif: "Inter", -apple-system, system-ui, Roboto, "Helvetica Neue", sans-serif;
+  --bs-primary: #123B72;
+  --bs-primary-rgb: 18, 59, 114;
+  --bs-link-color: #2563EB;
+  --bs-link-color-rgb: 37, 99, 235;
+  --bs-link-hover-color: #1D4ED8;
+  --bs-body-color: #222222;
+  --bs-border-color: #E2E8F0;
+}
+
+body.tk-public {
+  font-family: var(--bs-font-sans-serif);
+  background: var(--tk-bg);
+  color: var(--tk-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, .tk-ink { color: var(--tk-ink); }
+.tk-num { font-variant-numeric: tabular-nums; }
+.text-muted { color: var(--tk-muted) !important; }
+a { text-decoration: none; }
+
+/* Tombol */
+.btn { border-radius: var(--tk-r-sm); padding: .6rem 1.1rem; }
+.btn-lg { padding: .8rem 1.4rem; }
+.btn-primary { --bs-btn-bg: var(--tk-primary); --bs-btn-border-color: var(--tk-primary); --bs-btn-hover-bg: var(--tk-primary-active); --bs-btn-hover-border-color: var(--tk-primary-active); --bs-btn-active-bg: var(--tk-primary-active); --bs-btn-disabled-bg: #8AA0C0; --bs-btn-disabled-border-color: #8AA0C0; }
+.btn-accent { background: var(--tk-accent); border-color: var(--tk-accent); color: var(--tk-ink); }
+.btn-accent:hover, .btn-accent:focus { background: var(--tk-accent-active); border-color: var(--tk-accent-active); color: var(--tk-ink); }
+.btn-outline-primary { --bs-btn-color: var(--tk-primary); --bs-btn-border-color: var(--tk-hairline-strong); --bs-btn-hover-bg: var(--tk-primary); --bs-btn-hover-border-color: var(--tk-primary); }
+.btn-light-outline { background: var(--tk-canvas); border: 1px solid var(--tk-hairline-strong); color: var(--tk-ink); }
+.btn-light-outline:hover { border-color: var(--tk-ink); color: var(--tk-ink); }
+.btn-link { text-decoration: none; }
+
+/* Navigasi */
+.tk-nav { background: var(--tk-canvas); border-bottom: 1px solid var(--tk-hairline); min-height: 72px; }
+.tk-brand { color: var(--tk-primary) !important; display: inline-flex; align-items: center; gap: .45rem; }
+.tk-brand-mark { width: 32px; height: 32px; border-radius: 9px; background: var(--tk-primary); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; }
+.tk-brand-dot { color: var(--tk-accent); }
+.tk-nav .nav-link { color: var(--tk-ink); }
+.tk-nav .nav-link:hover, .tk-nav .nav-link.active { color: var(--tk-primary); }
+
+/* Hero */
+.tk-hero { background: linear-gradient(135deg, var(--tk-primary) 0%, var(--tk-secondary) 100%); border-radius: var(--tk-r-lg); color: #fff; padding: 56px 48px 64px; position: relative; overflow: hidden; }
+.tk-hero::after { content: ""; position: absolute; width: 360px; height: 360px; right: -90px; top: -120px; border-radius: 50%; background: rgba(245, 158, 11, .22); }
+.tk-hero::before { content: ""; position: absolute; width: 220px; height: 220px; right: 140px; bottom: -130px; border-radius: 50%; background: rgba(255, 255, 255, .08); }
+.tk-hero > * { position: relative; z-index: 1; }
+.tk-hero h1 { color: #fff; max-width: 640px; }
+.tk-hero p.lead { color: rgba(255, 255, 255, .85); max-width: 560px; }
+.tk-eyebrow { display: inline-block; background: rgba(255, 255, 255, .14); color: #fff; border-radius: 999px; padding: .3rem .8rem; }
+
+/* Search bar pill */
+.tk-search { background: var(--tk-canvas); border-radius: 999px; box-shadow: var(--tk-shadow-hover); display: flex; align-items: center; padding: 8px; max-width: 860px; }
+.tk-search .seg { flex: 1; padding: 4px 22px; border-right: 1px solid var(--tk-hairline); min-width: 0; }
+.tk-search .seg:last-of-type { border-right: 0; }
+.tk-search label { display: block; color: var(--tk-ink); margin: 0; }
+.tk-search input, .tk-search select { border: 0; outline: 0; padding: 0; width: 100%; color: var(--tk-ink); background: transparent; }
+.tk-search-orb { width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--tk-accent); color: var(--tk-ink); display: inline-flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+.tk-search-orb:hover { background: var(--tk-accent-active); }
+@media (max-width: 767.98px) {
+  .tk-hero { padding: 36px 22px 40px; }
+  .tk-search { flex-direction: column; border-radius: var(--tk-r-md); align-items: stretch; padding: 10px; }
+  .tk-search .seg { border-right: 0; border-bottom: 1px solid var(--tk-hairline); padding: 10px 8px; }
+  .tk-search-orb { width: 100%; border-radius: var(--tk-r-sm); margin-top: 8px; }
+}
+
+/* Chip kategori */
+.tk-chips { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+.tk-chips::-webkit-scrollbar { display: none; }
+.tk-chip { white-space: nowrap; border: 1px solid var(--tk-hairline-strong); background: var(--tk-canvas); color: var(--tk-body); border-radius: 999px; padding: .5rem 1rem; display: inline-flex; align-items: center; gap: .4rem; }
+.tk-chip:hover { border-color: var(--tk-ink); color: var(--tk-ink); }
+.tk-chip.active { background: var(--tk-primary); border-color: var(--tk-primary); color: #fff; }
+
+/* Seksi */
+.tk-section { margin-top: 56px; }
+.tk-section-head { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 20px; }
+.tk-section-head h2 { margin: 0; }
+
+/* Kartu event */
+.tk-card { background: var(--tk-canvas); border-radius: var(--tk-r-md); box-shadow: var(--tk-shadow); overflow: hidden; height: 100%; display: flex; flex-direction: column; transition: box-shadow .15s ease, transform .15s ease; color: inherit; }
+.tk-card:hover { box-shadow: var(--tk-shadow-hover); transform: translateY(-2px); color: inherit; }
+.tk-card-photo { position: relative; aspect-ratio: 4 / 3; background: var(--tk-primary-soft); overflow: hidden; }
+.tk-card-photo img { width: 100%; height: 100%; object-fit: cover; }
+.tk-date { position: absolute; left: 12px; top: 12px; background: #fff; border-radius: var(--tk-r-sm); padding: 6px 10px; text-align: center; line-height: 1; box-shadow: var(--tk-shadow); }
+.tk-date .d { display: block; color: var(--tk-primary); }
+.tk-date .m { display: block; text-transform: uppercase; color: var(--tk-muted); margin-top: 2px; }
+.tk-cat { position: absolute; right: 12px; top: 12px; background: rgba(15, 23, 42, .72); color: #fff; border-radius: 999px; padding: .25rem .65rem; }
+.tk-soldout { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(15, 23, 42, .78); color: #fff; text-align: center; padding: 6px; }
+.tk-card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.tk-card-title { color: var(--tk-ink); margin: 0; }
+.tk-meta { color: var(--tk-muted); display: flex; align-items: center; gap: .4rem; }
+.tk-card-foot { margin-top: auto; padding-top: 10px; display: flex; align-items: end; justify-content: space-between; gap: .5rem; }
+.tk-from { color: var(--tk-muted); display: block; }
+.tk-price { color: var(--tk-primary); font-variant-numeric: tabular-nums; }
+
+/* Detail acara */
+.tk-detail-poster { border-radius: var(--tk-r-lg); overflow: hidden; aspect-ratio: 4 / 3; max-height: 460px; background: var(--tk-primary-soft); }
+.tk-detail-poster img { width: 100%; height: 100%; object-fit: cover; }
+.tk-panel { background: var(--tk-canvas); border-radius: var(--tk-r-md); border: 1px solid var(--tk-hairline); padding: 24px; }
+.tk-fact { display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--tk-hairline); }
+.tk-fact:last-child { border-bottom: 0; }
+.tk-fact i { font-size: 1.25rem; color: var(--tk-secondary); margin-top: 2px; }
+.tk-fact strong { display: block; color: var(--tk-ink); }
+
+/* Kartu harga */
+.tk-ticket { border: 1px solid var(--tk-hairline); border-radius: var(--tk-r-md); padding: 18px; background: var(--tk-canvas); display: flex; gap: 16px; align-items: center; justify-content: space-between; }
+.tk-ticket + .tk-ticket { margin-top: 12px; }
+.tk-ticket.is-off { background: var(--tk-surface-soft); }
+.tk-ticket-name { color: var(--tk-ink); }
+.tk-ticket-price { color: var(--tk-ink); font-variant-numeric: tabular-nums; }
+.tk-ticket.is-off .tk-ticket-price { color: var(--tk-muted); }
+.tk-qty { display: inline-flex; align-items: center; border: 1px solid var(--tk-hairline-strong); border-radius: 999px; overflow: hidden; }
+.tk-qty button { border: 0; background: transparent; width: 36px; height: 36px; font-size: 1.1rem; color: var(--tk-ink); }
+.tk-qty button:disabled { color: var(--tk-muted-soft); }
+.tk-qty input { width: 36px; border: 0; text-align: center; -moz-appearance: textfield; }
+.tk-qty input::-webkit-outer-spin-button, .tk-qty input::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+/* Ringkasan pesanan */
+.tk-summary { position: sticky; top: 92px; }
+.tk-line { display: flex; justify-content: space-between; gap: 1rem; padding: 6px 0; font-variant-numeric: tabular-nums; }
+.tk-total { border-top: 1px solid var(--tk-hairline); margin-top: 8px; padding-top: 14px; display: flex; justify-content: space-between; align-items: baseline; }
+.tk-total .amount { color: var(--tk-ink); font-variant-numeric: tabular-nums; }
+
+/* Form */
+.form-control, .form-select { border-radius: var(--tk-r-sm); border-color: var(--tk-hairline-strong); padding: .65rem .85rem; }
+.form-control:focus, .form-select:focus { border-color: var(--tk-secondary); box-shadow: 0 0 0 3px rgba(37, 99, 235, .15); }
+.form-label { color: var(--tk-ink); }
+
+/* Badge status */
+.tk-badge { display: inline-block; border-radius: 999px; padding: .2rem .65rem; line-height: 1.4; }
+.tk-badge-success { background: #DCFCE7; color: #15803D; }
+.tk-badge-warning { background: #FEF3C7; color: #B45309; }
+.tk-badge-danger { background: #FEE2E2; color: #B91C1C; }
+.tk-badge-primary, .tk-badge-info { background: #DBEAFE; color: #1E40AF; }
+.tk-badge-secondary { background: #F1F5F9; color: #475569; }
+.tk-badge-dark { background: #E2E8F0; color: #1E293B; }
+
+/* Auth */
+.tk-auth { min-height: calc(100vh - 72px); display: flex; align-items: center; padding: 40px 0; }
+.tk-auth-card { background: var(--tk-canvas); border-radius: var(--tk-r-lg); box-shadow: var(--tk-shadow-hover); padding: 36px; }
+.tk-auth-aside { background: linear-gradient(135deg, var(--tk-primary), var(--tk-secondary)); color: #fff; border-radius: var(--tk-r-lg); padding: 36px; height: 100%; }
+.tk-auth-aside h2 { color: #fff; }
+
+/* Empty state */
+.tk-empty { text-align: center; padding: 56px 20px; background: var(--tk-canvas); border-radius: var(--tk-r-md); border: 1px dashed var(--tk-hairline-strong); }
+.tk-empty i { font-size: 2.5rem; color: var(--tk-muted-soft); }
+
+/* Footer */
+.tk-footer { background: var(--tk-canvas); border-top: 1px solid var(--tk-hairline); margin-top: 72px; padding: 40px 0 28px; }
+.tk-footer h6 { color: var(--tk-ink); }
+.tk-footer a { color: var(--tk-body); }
+.tk-footer a:hover { color: var(--tk-primary); }
+
+.alert { border-radius: var(--tk-r-sm); }
+
+/* =====================================================================
+ * Tipografi: skala Airbnb dari DESIGN.md, huruf Inter.
+ * Bobot sedang (500-700), judul kecil, meta 14px, label 12px/600.
+ * ===================================================================== */
+body.tk-public { font-size: 16px; line-height: 1.5; }
+body.tk-public h1, body.tk-public .h1, body.tk-public .h2, body.tk-public .h3 { letter-spacing: -.44px; }
+
+/* display-xl 28/700: judul hero dan judul halaman */
+.tk-hero h1, body.tk-public h1.h3, body.tk-public h1.h2 { font-size: 28px; font-weight: 700; line-height: 1.43; letter-spacing: 0; }
+.tk-hero p.lead { font-size: 16px; line-height: 1.5; font-weight: 400; }
+.tk-eyebrow { font-size: 12px; font-weight: 600; line-height: 1.33; }
+
+/* display-lg 22 dan display-sm 20/600: judul seksi dan panel */
+.tk-section-head h2 { font-size: 22px; font-weight: 600; line-height: 1.18; letter-spacing: -.44px; }
+body.tk-public h2.h5 { font-size: 20px; font-weight: 600; line-height: 1.2; letter-spacing: -.18px; }
+body.tk-public h2.h6 { font-size: 12px; font-weight: 600; letter-spacing: .2px; }
+
+/* Merek dan navigasi: nav-link 16/600 */
+.tk-brand { font-size: 22px; font-weight: 700; letter-spacing: -.6px; }
+.tk-nav .nav-link { font-size: 16px; font-weight: 600; line-height: 1.25; }
+
+/* Tombol: button-md 16/500, button-sm 14/500 */
+.btn { font-size: 16px; font-weight: 500; line-height: 1.25; }
+.btn-sm { font-size: 14px; }
+.btn.fw-semibold { font-weight: 500 !important; }
+
+/* Search pill: label 12/600, isi body-sm 14 */
+.tk-search label { font-size: 12px; font-weight: 600; line-height: 1.33; }
+.tk-search input, .tk-search select { font-size: 14px; line-height: 1.43; }
+.tk-search input::placeholder { color: var(--tk-muted); }
+
+/* Chip: button-sm 14/500 */
+.tk-chip { font-size: 14px; font-weight: 500; line-height: 1.29; }
+
+/* Kartu: title-md 16/600, meta body-sm 14, badge 11/600 */
+.tk-card-title { font-size: 16px; font-weight: 600; line-height: 1.25; }
+.tk-meta { font-size: 14px; line-height: 1.43; }
+.tk-date .d { font-size: 18px; font-weight: 700; }
+.tk-date .m { font-size: 11px; font-weight: 600; }
+.tk-cat, .tk-soldout { font-size: 11px; font-weight: 600; line-height: 1.18; }
+.tk-from { font-size: 12px; font-weight: 400; }
+.tk-price { font-size: 16px; font-weight: 600; }
+
+/* Detail dan harga */
+.tk-fact strong { font-size: 16px; font-weight: 500; }
+.tk-fact span { font-size: 14px; }
+.tk-ticket-name { font-size: 16px; font-weight: 600; }
+.tk-ticket-price { font-size: 22px; font-weight: 600; letter-spacing: -.3px; }
+.tk-qty input { font-size: 16px; font-weight: 600; }
+.tk-line { font-size: 16px; }
+.tk-total .amount { font-size: 22px; font-weight: 600; letter-spacing: -.3px; }
+
+/* Form: label 14/500, isi body-md 16 */
+.form-label { font-size: 14px; font-weight: 500; }
+.form-control, .form-select { font-size: 16px; }
+
+/* Badge dan footer */
+.tk-badge { font-size: 12px; font-weight: 600; }
+.tk-footer { font-size: 14px; }
+.tk-footer h6 { font-size: 16px; font-weight: 500; }
+body.tk-public .small, body.tk-public small { font-size: 13px; }
+/* Bobot tebal Bootstrap diturunkan ke 600 agar sesuai bobot sedang DESIGN.md. */
+body.tk-public .fw-bold { font-weight: 600 !important; }
+.tk-hero h1.fw-bold, .tk-brand { font-weight: 700 !important; }
